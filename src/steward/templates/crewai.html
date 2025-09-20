@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h3>CrewAI Output</h3>
+    {% if output.error %}
+      <p><strong>Error:</strong> {{ output.error }}</p>
+    {% else %}
+      <pre style="white-space:pre-wrap">{{ output.result }}</pre>
+    {% endif %}
+  </div>
+  <p><a class="btn" href="/repos">Back</a></p>
+{% endblock %}

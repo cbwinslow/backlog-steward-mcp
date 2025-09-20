@@ -1,0 +1,35 @@
+llm:
+  provider: "ollama"            # or openrouter
+  model: "llama3.1"
+  base_url: "http://localhost:11434"
+
+github:
+  token: "${GITHUB_TOKEN}"
+  repo: "owner/name"
+  project_id: "PVT_kwDOExample123"
+  project_fields:
+    status: "Status"
+    priority: "Priority"
+    status_values:
+      todo: "Todo"
+      in_progress: "In Progress"
+      done: "Done"
+    priority_values:
+      p1: "P1"
+      p2: "P2"
+      p3: "P3"
+
+jira:
+  base_url: "${JIRA_BASE_URL}"
+  email: "${JIRA_EMAIL}"
+  token: "${JIRA_API_TOKEN}"
+  project_key: "ENG"
+
+gitlab:
+  base_url: "${GITLAB_BASE_URL}"
+  token: "${GITLAB_TOKEN}"
+  project_id: "${GITLAB_PROJECT_ID}"
+
+linear:
+  token: "${LINEAR_API_KEY}"
+  team_id: "${LINEAR_TEAM_ID}"

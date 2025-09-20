@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h3>Apply Results</h3>
+    <table>
+      <tr><th>Provider</th><th>Status</th><th>ID</th><th>URL</th><th>Error</th></tr>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.provider }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.id or '' }}</td>
+        <td>{% if r.url %}<a href="{{ r.url }}" target="_blank">link</a>{% endif %}</td>
+        <td>{{ r.error or '' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <p><a class="btn" href="/repos">Back</a></p>
+{% endblock %}

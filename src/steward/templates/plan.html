@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h3>Plan for {{ path }}</h3>
+    <form method="post" action="/apply">
+      <input type="hidden" name="plan_json" value='{{ plan | tojson }}' />
+      <input type="hidden" id="approved" name="approved" value="[]" />
+      <label>Targets (comma-separated)</label>
+      <input name="targets" value="github,jira,gitlab,linear" />
+      <table>
+        <tr><th>Approve</th><th>Title</th><th>Priority</th><th>Labels</th></tr>
+        {% for it in plan.issues %}
+          <tr>
+            <td><input type="checkbox" class="issue-check" value="{{ loop.index0 }}" checked /></td>
+            <td>{{ it.title }}</td>
+            <td>{{ it.priority }}</td>
+            <td>{{ ", ".join(it.labels) }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+      <button class="btn" type="submit" onclick="collect()">Apply Selected</button>
+    </form>
+  </div>
+  <script>
+    function collect(){
+      const checks=[...document.querySelectorAll('.issue-check:checked')].map(c=>parseInt(c.value));
+      document.getElementById('approved').value=JSON.stringify(checks);
+    }
+  </script>
+  <div class="card">
+    <h3>Run CrewAI Deep Review</h3>
+    <form method="post" action="/crewai">
+      <textarea name="context" rows="6" placeholder="Paste repo summary or notes here"></textarea>
+      <input name="direction" placeholder="Focus direction (security, docs, etc)" />
+      <button class="btn" type="submit">Run CrewAI</button>
+    </form>
+  </div>
+{% endblock %}

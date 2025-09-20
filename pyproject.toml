@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backlog-steward-mcp"
+version = "0.4.0"
+description = "AI backlog steward with MCP server, web dashboard, multi-platform adapters, optional CrewAI agents"
+authors = [{name = "ChatGPT for CBW"}]
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "PyYAML>=6.0",
+  "tenacity>=8.2",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+crewai = ["crewai>=0.28", "crewai-tools>=0.1"]
+
+[project.scripts]
+steward = "steward.cli:main"

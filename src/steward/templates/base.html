@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Backlog Steward</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;max-width:960px;margin:2rem auto;padding:0 1rem;color:#111}
+    header{display:flex;justify-content:space-between;align-items:center}
+    nav a{margin-right:1rem}
+    .card{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}
+    .btn{padding:.5rem .9rem;border-radius:8px;border:1px solid #333;background:#111;color:#fff;text-decoration:none}
+    input,select,textarea{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px}
+    table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #ddd;padding:.5rem;text-align:left}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Backlog Steward</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/repos">Repos</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
